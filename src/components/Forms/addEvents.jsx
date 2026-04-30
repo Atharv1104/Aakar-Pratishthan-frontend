@@ -9,6 +9,7 @@ const AddEvent = ({ onEventAdded }) => {
   const [location, setLocation] = useState('');
   const [image, setImage] = useState(null);
   const [description, setDescription] = useState('');
+  const [category, setCategory] = useState('General');
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
@@ -18,25 +19,13 @@ const AddEvent = ({ onEventAdded }) => {
     setSubmitting(true);
 
     const formData = new FormData();
-    // Send both legacy flat keys and nested bilingual keys
-    // to stay compatible with different backend payload expectations.
     formData.append('title', title);
-    formData.append('title[en]', title);
-    formData.append('title[mr]', title);
-
-    formData.append('date', date);
     formData.append('eventDate', date);
-
     formData.append('location', location);
-    formData.append('location[en]', location);
-    formData.append('location[mr]', location);
-
     formData.append('description', description);
-    formData.append('description[en]', description);
-    formData.append('description[mr]', description);
+    formData.append('category', category);
 
     if (image) {
-      formData.append('image', image);
       formData.append('images', image);
     }
 
@@ -121,6 +110,17 @@ const AddEvent = ({ onEventAdded }) => {
           id="description"
           value={description}
           onChange={(e) => setDescription(e.target.value)}
+        />
+      </div>
+
+      <div className={styles.formGroup}>
+        <label htmlFor="category">Category:</label>
+        <input
+          id="category"
+          type="text"
+          value={category}
+          onChange={(e) => setCategory(e.target.value)}
+          required
         />
       </div>
 
