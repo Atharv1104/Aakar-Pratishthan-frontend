@@ -262,7 +262,10 @@ const Team = () => {
                 <Box sx={modalStyle}>
                     <AddVolunteerForm 
                         handleClose={() => setAddModalOpen(false)}
-                        onVolunteerAdded={fetchVolunteers} 
+                        onVolunteerAdded={() => {
+                            fetchVolunteers();
+                            window.location.reload();
+                        }} 
                     />
                 </Box>
             </Modal>

@@ -74,8 +74,9 @@ function ManageNews() {
 
     // Function to run after a new image is successfully uploaded
     const handleUploadSuccess = () => {
-        setOpenModal(false); // Close the modal
-        fetchNews();         // Refresh the list of images
+        setOpenModal(false);
+        fetchNews();
+        window.location.reload();
     };
 
     return (

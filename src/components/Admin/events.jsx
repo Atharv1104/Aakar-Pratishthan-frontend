@@ -51,8 +51,10 @@ const Events = () => {
   }, [fetchEvents]);
 
   const handleEventAdded = () => {
-    setShowAddModal(false); 
-    fetchEvents(); 
+    setShowAddModal(false);
+    // Keep local state updated immediately, then do a hard reload per UX request
+    fetchEvents();
+    window.location.reload();
   };
 
   const handleDelete = async (id) => {

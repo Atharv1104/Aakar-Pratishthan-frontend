@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useState } from 'react';
 import apiClient from '../../utils/apiClients.js';
 
-function AddNews() {
+function AddNews({ onUploadSuccess }) {
     const { t } = useTranslation('forms');
     const [imagePreview, setImagePreview] = useState(null);
     
@@ -45,6 +45,7 @@ function AddNews() {
             reset();
             setImagePreview(null);
             alert("Image uploaded successfully!");
+            if (onUploadSuccess) onUploadSuccess();
         } catch (e) {
             alert(e.message);
         }
