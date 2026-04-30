@@ -1,166 +1,184 @@
-
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap');
 
 :root {
---primary-red: #DC2626;
---primary-blue: #012d58ff;
---primary-green: #059669;
---accent-orange: #EA580C;
---accent-yellow: #D97706;
---accent-purple: #7C3AED;
---neutral-white: #FFFFFF;
---neutral-gray-50: #F8FAFC;
---neutral-gray-100: #F1F5F9;
---neutral-gray-200: #E2E8F0;
---neutral-gray-300: #CBD5E1;
---neutral-gray-400: #94A3B8;
---neutral-gray-500: #64748B;
---neutral-gray-600: #475569;
---neutral-gray-700: #334155;
---neutral-gray-800: #1E293B;
---neutral-gray-900: #0F172A;
---shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
---shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
---shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
---border-radius-sm: 0.375rem;
---border-radius-md: 0.5rem;
---border-radius-lg: 0.75rem;
---transition-fast: 0.15s ease;
---transition-normal: 0.3s ease;
+  --primary-red: #DC2626;
+  --primary-blue: #012d58;
+  --primary-green: #059669;
+  --accent-orange: #EA580C;
+
+  --neutral-white: #FFFFFF;
+  --neutral-gray-50: #F8FAFC;
+  --neutral-gray-100: #F1F5F9;
+  --neutral-gray-200: #E2E8F0;
+  --neutral-gray-300: #CBD5E1;
+  --neutral-gray-400: #94A3B8;
+  --neutral-gray-500: #64748B;
+  --neutral-gray-700: #334155;
+  --neutral-gray-800: #1E293B;
+
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
+  --shadow-md: 0 4px 6px rgba(0,0,0,0.1);
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  --transition: 0.2s ease;
 }
 
+/* ================= CONTAINER ================= */
 .container {
-padding: 1rem;
-font-family: 'Poppins', sans-serif;
+  padding: 1rem;
+  font-family: 'Poppins', sans-serif;
 }
 
 .container h2 {
-text-align: center;
-font-weight: 600;
-color: var(--neutral-gray-800);
-margin: 0 0 1.5rem 0;
+  text-align: center;
+  font-weight: 600;
+  color: var(--neutral-gray-800);
+  margin-bottom: 1.5rem;
 }
 
+/* ================= FORM ================= */
 .form {
-font-family: 'Poppins', sans-serif;
-max-width: 500px;
-margin: 0 auto;
-padding: 1.5rem;
-background: var(--neutral-white);
-border-radius: var(--border-radius-lg);
-/* No box-shadow needed, modal provides it */
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  background: var(--neutral-white);
+  border-radius: var(--radius-lg);
 }
 
+/* ================= FIELD ================= */
 .field {
-display: block;
-margin-bottom: 1.25rem;
+  margin-bottom: 1.2rem;
 }
 
 .field label {
-display: block;
-margin-bottom: 0.5rem;
-font-weight: 500;
-color: var(--neutral-gray-800);
-text-align: left;
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 500;
+  color: var(--neutral-gray-800);
 }
 
+/* ================= INPUTS ================= */
 .field input[type="text"],
+.field input[type="date"],
+.field select,
 .field textarea {
-width: 100%;
-padding: 0.65rem 0.8rem;
-font-size: 1rem;
-border: 2px solid var(--neutral-gray-300);
-border-radius: 0.5rem;
-background: var(--neutral-gray-50);
-outline: none;
-transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  font-size: 0.95rem;
+  border: 2px solid var(--neutral-gray-300);
+  border-radius: var(--radius-md);
+  background: var(--neutral-gray-50);
+  outline: none;
+  transition: var(--transition);
 }
 
+/* Focus state */
+.field input:focus,
+.field textarea:focus,
+.field select:focus {
+  border-color: var(--primary-blue);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(1, 45, 88, 0.15);
+}
+
+/* ================= TEXTAREA ================= */
+.field textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+/* ================= FILE INPUT ================= */
 .field input[type="file"] {
-width: 100%;
-padding: 0.5rem;
-font-size: 0.9rem;
-border: 2px dashed var(--neutral-gray-300);
-border-radius: 0.5rem;
-background: var(--neutral-gray-50);
-cursor: pointer;
+  width: 100%;
+  padding: 0.5rem;
+  font-size: 0.85rem;
+  border: 2px dashed var(--neutral-gray-300);
+  border-radius: var(--radius-md);
+  background: var(--neutral-gray-50);
+  cursor: pointer;
 }
 
-/* Style the file input button */
+/* File button */
 .field input[type="file"]::-webkit-file-upload-button {
-background: var(--primary-blue);
-color: var(--neutral-white);
-border: none;
-padding: 0.5rem 1rem;
-border-radius: var(--border-radius-sm);
-cursor: pointer;
-transition: var(--transition-fast);
+  background: var(--primary-blue);
+  color: white;
+  border: none;
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: var(--transition);
 }
 
 .field input[type="file"]::-webkit-file-upload-button:hover {
-background: #1d4ed8;
+  background: #023e7d;
 }
 
-.field textarea {
-resize: vertical;
-min-height: 100px;
+/* File hint */
+.fileHint {
+  font-size: 0.8rem;
+  color: var(--neutral-gray-500);
+  margin-top: 0.25rem;
 }
 
-.field input[type="text"]:focus,
-.field textarea:focus {
-border-color: var(--primary-blue);
-background: #fff;
-box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
-}
-
+/* ================= IMAGE PREVIEW ================= */
 .preview {
-margin-top: 1rem;
-text-align: center;
+  margin-top: 1rem;
+  text-align: center;
 }
 
 .preview img {
-max-width: 100%;
-height: auto;
-max-height: 200px;
-border-radius: var(--border-radius-md);
-border: 2px solid var(--neutral-gray-200);
+  max-width: 100%;
+  max-height: 200px;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--neutral-gray-200);
 }
 
+/* ================= ERROR ================= */
 .error {
-display: block;
-margin-top: 0.35rem;
-color: var(--primary-red);
-font-size: 0.9rem;
+  margin-top: 0.4rem;
+  color: var(--primary-red);
+  font-size: 0.9rem;
 }
 
 .error::before {
-content: "⚠ ";
-margin-right: 0.3em;
+  content: "⚠ ";
 }
 
+/* ================= BUTTON ================= */
 .submit {
-display: inline-block;
-width: 100%;
-background: var(--primary-green);
-color: #fff;
-border: none;
-border-radius: 0.75rem;
-padding: 0.85rem 1.2rem;
-font-size: 1.1rem;
-font-weight: 600;
-cursor: pointer;
-transition: background var(--transition-fast), transform var(--transition-fast);
+  width: 100%;
+  background: var(--primary-green);
+  color: white;
+  border: none;
+  border-radius: var(--radius-lg);
+  padding: 0.8rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
 }
 
+/* Hover */
 .submit:hover {
-background: #047857; /* Darker green */
+  background: #047857;
 }
 
+/* Active */
 .submit:active {
-transform: translateY(1px);
+  transform: translateY(1px);
 }
 
+/* Disabled */
 .submit:disabled {
-opacity: 0.7;
-cursor: not-allowed;
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* Focus (accessibility) */
+.submit:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.3);
 }

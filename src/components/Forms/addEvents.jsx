@@ -1,14 +1,17 @@
 import React, { useState } from 'react';
 import apiClient from '../../utils/apiClients';
-import styles from '../../CSS/Admin/addnews.module.css'; // Assuming you use this
+import styles from '../../CSS/Admin/addnews.module.css';
 
-// The component *only* needs 'onEventAdded' prop
 const AddEvent = ({ onEventAdded }) => {
-  const [title, setTitle] = useState('');
+  const [titleMr, setTitleMr] = useState('');
+  const [titleEn, setTitleEn] = useState('');
+  const [descriptionMr, setDescriptionMr] = useState('');
+  const [descriptionEn, setDescriptionEn] = useState('');
+  const [locationMr, setLocationMr] = useState('');
+  const [locationEn, setLocationEn] = useState('');
+  const [category, setCategory] = useState('Community');
   const [date, setDate] = useState('');
-  const [location, setLocation] = useState('');
-  const [image, setImage] = useState(null);
-  const [description, setDescription] = useState('');
+  const [images, setImages] = useState([]);
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
@@ -18,35 +21,36 @@ const AddEvent = ({ onEventAdded }) => {
     setSubmitting(true);
 
     const formData = new FormData();
-    formData.append('title', title);
+
+    formData.append('title_mr', titleMr);
+    formData.append('title_en', titleEn);
+    formData.append('description_mr', descriptionMr);
+    formData.append('description_en', descriptionEn);
+    formData.append('location_mr', locationMr);
+    formData.append('location_en', locationEn);
+    formData.append('category', category);
     formData.append('date', date);
-    formData.append('location', location);
-    formData.append('description', description);
-    if (image) {
-      formData.append('image', image);
+
+    // IMPORTANT: match backend "images"
+    for (let i = 0; i < images.length; i++) {
+      formData.append('images', images[i]);
     }
 
     try {
       const res = await apiClient('/events', {
         method: 'POST',
         body: formData,
-        // apiClient will NOT set Content-Type for FormData, which is correct
       });
 
       if (!res.ok) {
-        const errData = await res.json().catch(() => ({ message: 'Failed to create event' }));
-        throw new Error(errData.message || 'Failed to create event');
+        const errData = await res.json().catch(() => ({
+          message: 'Failed to create event'
+        }));
+        throw new Error(errData.message);
       }
 
-      // We don't need the response data
-      // const newEvent = await res.json(); 
+      onEventAdded();
 
-      // THIS IS THE BIG FIX:
-      // Just call the prop to signal "I am done".
-      // We do NOT pass any data back,
-      // because the parent (events.jsx) is just going to re-fetch.
-      onEventAdded(); 
-      
     } catch (err) {
       setError(err.message);
     } finally {
@@ -57,63 +61,76 @@ const AddEvent = ({ onEventAdded }) => {
   return (
     <form onSubmit={handleSubmit} className={styles.addNewsForm}>
       <h2>Add New Event</h2>
-      
-      <div className={styles.formGroup}>
-        <label htmlFor="title">Event Title:</label>
-        <input
-          id="title"
-          type="text"
-          value={title}
-          onChange={(e) => setTitle(e.target.value)}
-          required
-        />
-      </div>
 
-      <div className={styles.formGroup}>
-        <label htmlFor="date">Event Date:</label>
-        <input
-          id="date"
-          type="date"
-          value={date}
-          onChange={(e) => setDate(e.target.value)}
-          required
-        />
-      </div>
+      <input
+        type="text"
+        placeholder="Title (Marathi)"
+        value={titleMr}
+        onChange={(e) => setTitleMr(e.target.value)}
+        required
+      />
 
-      <div className={styles.formGroup}>
-        <label htmlFor="location">Event Location:</label>
-        <input
-          id="location"
-          type="text"
-          value={location}
-          onChange={(e) => setLocation(e.target.value)}
-          required
-        />
-      </div>
+      <input
+        type="text"
+        placeholder="Title (English)"
+        value={titleEn}
+        onChange={(e) => setTitleEn(e.target.value)}
+      />
 
-      <div className={styles.formGroup}>
-        <label htmlFor="description">Description:</label>
-        <textarea
-          id="description"
-          value={description}
-          onChange={(e) => setDescription(e.target.value)}
-        />
-      </div>
+      <input
+        type="text"
+        placeholder="Location (Marathi)"
+        value={locationMr}
+        onChange={(e) => setLocationMr(e.target.value)}
+        required
+      />
 
-      <div className={styles.formGroup}>
-        <label htmlFor="image">Event Image:</label>
-        <input
-          id="image"
-          type="file"
-          accept="image/*"
-          onChange={(e) => setImage(e.target.files[0])}
-        />
-      </div>
-      
-      <button type="submit" disabled={submitting} className={styles.submitButton}>
+      <input
+        type="text"
+        placeholder="Location (English)"
+        value={locationEn}
+        onChange={(e) => setLocationEn(e.target.value)}
+      />
+
+      <textarea
+        placeholder="Description (Marathi)"
+        value={descriptionMr}
+        onChange={(e) => setDescriptionMr(e.target.value)}
+        required
+      />
+
+      <textarea
+        placeholder="Description (English)"
+        value={descriptionEn}
+        onChange={(e) => setDescriptionEn(e.target.value)}
+      />
+
+      <input
+        type="date"
+        value={date}
+        onChange={(e) => setDate(e.target.value)}
+        required
+      />
+
+      <select value={category} onChange={(e) => setCategory(e.target.value)}>
+        <option value="Educational">Educational</option>
+        <option value="Sports">Sports</option>
+        <option value="Awards">Awards</option>
+        <option value="Community">Community</option>
+        <option value="Other">Other</option>
+      </select>
+
+      <input
+        type="file"
+        multiple
+        accept="image/*"
+        onChange={(e) => setImages(e.target.files)}
+      />
+
+      <button type="submit" disabled={submitting}>
         {submitting ? 'Adding...' : 'Add Event'}
       </button>
-      
+
       {error && <p className={styles.errorMessage}>{error}</p>}
     </form>
   );
