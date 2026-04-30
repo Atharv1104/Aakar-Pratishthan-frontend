@@ -18,12 +18,26 @@ const AddEvent = ({ onEventAdded }) => {
     setSubmitting(true);
 
     const formData = new FormData();
+    // Send both legacy flat keys and nested bilingual keys
+    // to stay compatible with different backend payload expectations.
     formData.append('title', title);
+    formData.append('title[en]', title);
+    formData.append('title[mr]', title);
+
     formData.append('date', date);
+    formData.append('eventDate', date);
+
     formData.append('location', location);
+    formData.append('location[en]', location);
+    formData.append('location[mr]', location);
+
     formData.append('description', description);
+    formData.append('description[en]', description);
+    formData.append('description[mr]', description);
+
     if (image) {
       formData.append('image', image);
+      formData.append('images', image);
     }
 
     try {
@@ -34,8 +48,18 @@ const AddEvent = ({ onEventAdded }) => {
       });
 
       if (!res.ok) {
-        const errData = await res.json().catch(() => ({ message: 'Failed to create event' }));
-        throw new Error(errData.message || 'Failed to create event');
+        const contentType = res.headers.get('content-type') || '';
+        const errData = contentType.includes('application/json')
+          ? await res.json().catch(() => ({}))
+          : { message: await res.text().catch(() => '') };
+
+        const errorMessage =
+          errData?.message ||
+          errData?.error ||
+          (Array.isArray(errData?.errors) ? errData.errors.map((e) => e.msg || e.message).join(', ') : '') ||
+          'Failed to create event';
+
+        throw new Error(errorMessage);
       }
 
       // We don't need the response data
